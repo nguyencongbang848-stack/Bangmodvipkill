@@ -1,0 +1,45 @@
+local LP = game.Players.LocalPlayer
+
+local RS = game:GetService("RunService")
+
+RS.RenderStepped:Connect(function()
+
+    -- Speed 20 & No Slow
+
+    if LP.Character and LP.Character:FindFirstChild("Humanoid") then
+
+        LP.Character.Humanoid.WalkSpeed, LP.Character.Humanoid.PlatformStand = 20, false
+
+    end
+
+    
+
+    for _, v in pairs(game.Players:GetPlayers()) do
+
+        if v ~= LP and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+
+            local hrp = v.Character.HumanoidRootPart
+
+            -- GOM ĐỊCH: Đưa hitbox địch về trước mặt ông (khoảng cách 3m)
+
+            hrp.CFrame = LP.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -3)
+
+            -- Hitbox 20 & Trắng nhạt
+
+            hrp.Size, hrp.Transparency, hrp.Color = Vector3.new(20,20,20), 0.8, Color3.new(1,1,1)
+
+            hrp.CanCollide = false
+
+            -- ESP Vĩnh viễn
+
+            if not v.Character:FindFirstChild("Highlight") then
+
+                Instance.new("Highlight", v.Character).FillTransparency = 0.5
+
+            end
+
+        end
+
+    end
+
+end)
